@@ -175,12 +175,11 @@ button {
   letter-spacing: 1.5px;
   margin-bottom: 13px;
 }
-
 .welcome h2 {
   font-size: 25px;
   margin-bottom: 12px;
+  color: #ffffff;
 }
-
 .welcome p:last-child {
   color: #d3e7e7;
   font-size: 14px;
@@ -505,6 +504,351 @@ button {
 
 @media (max-width: 650px) {
   .heatmap-info {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Disease Monitoring visualizations */
+
+.disease-distribution {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 55px;
+  padding: 25px 15px;
+  flex-wrap: wrap;
+}
+
+.disease-donut {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: conic-gradient(
+    #e45b61 0% 20%,
+    #35a58a 20% 40%,
+    #e9a15a 40% 60%,
+    #e2c45a 60% 80%,
+    #9270b5 80% 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.disease-donut-center {
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.disease-donut-center strong {
+  font-size: 28px;
+  color: #173c4b;
+}
+
+.disease-donut-center span {
+  font-size: 12px;
+  color: #718096;
+}
+
+.disease-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.disease-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #526174;
+}
+
+.disease-legend-item > span:first-child {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.disease-legend-item strong {
+  min-width: 90px;
+  color: #26384a;
+}
+
+.disease-legend-item > span:last-child {
+  color: #718096;
+}
+
+.disease-confidence-list {
+  max-width: 750px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.disease-confidence-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  font-size: 14px;
+}
+
+.disease-confidence-heading strong {
+  color: #26384a;
+}
+
+.disease-confidence-heading span {
+  color: #258b78;
+  font-weight: 600;
+}
+
+.disease-confidence-track {
+  width: 100%;
+  height: 12px;
+  background: #e9eef2;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.disease-confidence-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #239b87, #48c5a4);
+  border-radius: 20px;
+}
+
+.disease-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.disease-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.disease-table th,
+.disease-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #e8edf1;
+  white-space: nowrap;
+}
+
+.disease-table th {
+  background: #f5f8fa;
+  color: #26384a;
+  font-weight: 600;
+}
+
+.disease-table td {
+  color: #526174;
+}
+
+@media (max-width: 600px) {
+  .disease-distribution {
+    gap: 25px;
+  }
+
+  .disease-donut {
+    width: 160px;
+    height: 160px;
+  }
+
+  .disease-donut-center {
+    width: 95px;
+    height: 95px;
+  }
+
+  .disease-legend-item strong {
+    min-width: 75px;
+  }
+}
+
+.trait-summary-panel {
+  padding: 22px;
+}
+
+.trait-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 28px;
+}
+
+.trait-bar-row {
+  display: grid;
+  grid-template-columns: 85px 1fr 48px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.trait-bar-row > span {
+  color: #526174;
+}
+
+.trait-bar-row strong {
+  text-align: right;
+  color: #258b78;
+}
+
+.trait-bar-track {
+  height: 12px;
+  background: #e9eef2;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.trait-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #239b87, #48c5a4);
+  border-radius: 20px;
+}
+
+.trait-chart-note {
+  margin-top: 24px;
+  font-size: 12px;
+  color: #258b78;
+  text-align: center;
+}
+
+
+/* Area Analysis */
+.area-analysis {
+  margin-top: 20px;
+}
+
+.area-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 22px 0;
+}
+
+.area-stat {
+  background: #f7faf9;
+  border-radius: 10px;
+  padding: 20px 12px;
+  text-align: center;
+}
+
+.area-stat strong {
+  display: block;
+  color: #16866b;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.area-stat span {
+  color: #718096;
+  font-size: 13px;
+}
+
+.area-bar {
+  display: flex;
+  width: 100%;
+  height: 18px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e5e7eb;
+  margin: 20px 0 12px;
+}
+
+.area-valid {
+  background: #16866b;
+}
+
+.area-background {
+  background: #d1d5db;
+}
+
+.area-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: #718096;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.area-legend span:first-child {
+  color: #16866b;
+}
+
+@media (max-width: 650px) {
+  .area-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Week 3 - Analytics Panel */
+
+.analytics-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.analytics-model {
+  padding: 18px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.analytics-model:last-child {
+  border-bottom: none;
+}
+
+.analytics-model h4 {
+  margin-bottom: 18px;
+  color: #263b35;
+}
+
+.analytics-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 0 8px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.analytics-label strong {
+  color: #16866b;
+}
+
+.analytics-track {
+  width: 100%;
+  height: 12px;
+  background: #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.analytics-fill {
+  height: 100%;
+  background: #16866b;
+  border-radius: 20px;
+}
+
+.analytics-healthy {
+  height: 100%;
+  background: #75a7c7;
+  border-radius: 20px;
+}
+
+@media (max-width: 650px) {
+  .analytics-page .metrics-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
