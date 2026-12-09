@@ -72,6 +72,62 @@ function AnalyticsPanel() {
         ))}
       </section>
 
+<section className="panel">
+  <h3>Detailed Model Evaluation</h3>
+  <p>Comparison of four classification metrics</p>
+
+  <div className="analytics-model">
+    <h4>3D-CNN</h4>
+    {[
+      { name: 'Accuracy', value: 99.90 },
+      { name: 'Precision', value: 100 },
+      { name: 'Recall', value: 96.15 },
+      { name: 'F1-score', value: 98.04 }
+    ].map((metric) => (
+      <div key={metric.name}>
+        <div className="analytics-label">
+          <span>{metric.name}</span>
+          <strong>{metric.value.toFixed(2)}%</strong>
+        </div>
+        <div className="analytics-track">
+          <div
+            className="analytics-fill"
+            style={{ width: `${metric.value}%` }}
+          />
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div className="analytics-model">
+    <h4>Hybrid V2</h4>
+    {[
+      { name: 'Accuracy', value: 100 },
+      { name: 'Precision', value: 100 },
+      { name: 'Recall', value: 100 },
+      { name: 'F1-score', value: 100 }
+    ].map((metric) => (
+      <div key={metric.name}>
+        <div className="analytics-label">
+          <span>{metric.name}</span>
+          <strong>{metric.value.toFixed(2)}%</strong>
+        </div>
+        <div className="analytics-track">
+          <div
+            className="analytics-fill"
+            style={{ width: `${metric.value}%` }}
+          />
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <p className="heatmap-note">
+    Evaluation results are based on synthetic demonstration data
+    and a spatially separated test set.
+  </p>
+</section>
+
       <section className="panel">
         <h3>Synthetic Pixel Distribution</h3>
         <p>Class distribution in the 64 × 64 demonstration mask</p>
