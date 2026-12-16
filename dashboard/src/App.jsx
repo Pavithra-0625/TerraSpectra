@@ -6,6 +6,7 @@ import WheatDiseaseResults from './WheatDiseaseResults'
 import SpectralAnalysis from './SpectralAnalysis'
 import DiseaseMonitoring from './DiseaseMonitoring'
 import AnalyticsPanel from './AnalyticsPanel'
+import StressDetection from './StressDetection'
 import SpectralDataVisualization from './SpectralDataVisualization'
 function App() {
   const [activeTab, setActiveTab] = useState('Overview')
@@ -26,7 +27,8 @@ function App() {
   'Analytics Panel',
  'Spectral Data Visualization',
   'Cultivar Classification',
-  'Wheat Disease Explainability'
+  'Wheat Disease Explainability',
+  'Stress Detection'
 ]
 
   return (
@@ -156,6 +158,9 @@ function App() {
 )}
 {activeTab === 'Wheat Disease Explainability' && (
   <WheatDiseaseResults />
+)}
+{activeTab === 'Stress Detection' && (
+  <StressDetection />
 )}
 
         {activeTab === 'Overview' && (

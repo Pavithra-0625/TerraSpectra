@@ -23,6 +23,7 @@ APP_VERSION = "1.0.0"
 ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
+    "https://stunning-chainsaw-7vp76g7544q6fx756-5173.app.github.dev",
 ]
 
 app = FastAPI(
@@ -37,8 +38,9 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
+    allow_origin_regex=r"https://.*\.app\.github\.dev",
     allow_credentials=True,
-    allow_methods=["GET", "POST"],
+    allow_methods=["*"],
     allow_headers=["*"],
 )
 

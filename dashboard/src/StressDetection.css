@@ -1,0 +1,274 @@
+
+.stress-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.stress-intro {
+  background: linear-gradient(115deg, #173b53, #176b68);
+  color: white;
+  padding: 30px;
+  border-radius: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stress-eyebrow {
+  color: #8fe1c6;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.stress-intro h2 {
+  color: white;
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.stress-intro p:last-child {
+  color: #d3e7e7;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.stress-icon {
+  font-size: 55px;
+}
+
+.stress-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.stress-section-heading,
+.stress-results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.stress-section-heading h3,
+.stress-results-heading h3,
+.stress-map-panel h3 {
+  color: #1a3047;
+  margin-bottom: 7px;
+}
+
+.stress-section-heading p,
+.stress-results-heading p,
+.stress-map-panel > p {
+  color: #748197;
+  font-size: 13px;
+}
+
+.stress-dropzone {
+  min-height: 190px;
+  border: 2px dashed #b8c9d5;
+  background: #f7fafc;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: #536579;
+  text-align: center;
+  transition: 0.2s ease;
+}
+
+.stress-dropzone:hover,
+.stress-dropzone.dragging {
+  border-color: #25b68a;
+  background: #effaf6;
+}
+
+.stress-dropzone input {
+  display: none;
+}
+
+.upload-icon {
+  font-size: 35px;
+}
+
+.stress-dropzone strong {
+  color: #1a3047;
+}
+
+.selected-file {
+  padding: 13px 15px;
+  background: #effaf6;
+  border: 1px solid #ccefe1;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #176b55;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.stress-submit {
+  background: #159b75;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.stress-submit:hover:not(:disabled) {
+  background: #117c60;
+}
+
+.stress-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.stress-error {
+  color: #c0392b;
+  background: #fff1f0;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.stress-loading {
+  color: #176b68;
+  font-size: 14px;
+}
+
+.stress-results-heading {
+  margin-top: 8px;
+}
+
+.stress-success {
+  color: #148b68;
+  background: #e7f8f1;
+  border-radius: 20px;
+  padding: 8px 13px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stress-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stress-metric span {
+  color: #748197;
+  font-size: 13px;
+}
+
+.stress-metric h2 {
+  color: #1a3047;
+  font-size: 27px;
+  margin: 12px 0 6px;
+}
+
+.stress-metric strong {
+  color: #159b75;
+  font-size: 13px;
+}
+
+.stress-map-panel {
+  overflow: hidden;
+}
+
+.stress-map-panel > p {
+  margin-bottom: 18px;
+}
+
+.stress-prediction-map {
+  width: min(100%, 620px);
+  aspect-ratio: 1;
+  display: grid;
+  gap: 1px;
+  margin: 0 auto;
+  background: #dce4e9;
+  border: 1px solid #dce4e9;
+}
+
+.stress-prediction-map span {
+  min-width: 0;
+  min-height: 0;
+}
+
+.healthy-pixel {
+  background: #25b68a;
+}
+
+.stressed-pixel {
+  background: #f59e0b;
+}
+
+.stress-legend {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #536579;
+}
+
+.stress-legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.stress-legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.healthy-key {
+  background: #25b68a;
+}
+
+.stressed-key {
+  background: #f59e0b;
+}
+
+.stress-disclaimer {
+  color: #748197;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .stress-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .stress-intro {
+    padding: 22px;
+  }
+
+  .stress-section-heading,
+  .stress-results-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .stress-icon {
+    display: none;
+  }
+
+  .stress-submit {
+    width: 100%;
+  }
+}
+
