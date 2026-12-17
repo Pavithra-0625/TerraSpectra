@@ -8,9 +8,10 @@ import DiseaseMonitoring from './DiseaseMonitoring'
 import AnalyticsPanel from './AnalyticsPanel'
 import StressDetection from './StressDetection'
 import SpectralDataVisualization from './SpectralDataVisualization'
+import MapboxFarmMap from './MapboxFarmMap'
 function App() {
   const [activeTab, setActiveTab] = useState('Overview')
-
+  const [mapProvider, setMapProvider] = useState('leaflet')
   const metrics = [
     { title: 'Hyperspectral Images', value: '99', detail: 'Images inspected' },
     { title: 'Spectral Bands', value: '204', detail: 'Bands per image' },
@@ -75,20 +76,56 @@ function App() {
           </div>
         </header>
 
-        {activeTab === 'Farm Map' && (
-          <section className="panel farm-map-panel">
-            <div className="panel-heading">
-              <div>
-                <h3>Farm Geographical Map</h3>
-              <p>Interactive satellite map powered by Leaflet, Esri and Deck.gl</p>
-              </div>
-              <span className="tag">DECK.GL + LEAFLET</span>
-            </div>
-            <div style={{ marginTop: '20px' }}>
-              <FarmMap />
-            </div>
-          </section>
-        )}
+      
+{activeTab === 'Farm Map' && (
+  <section className="panel farm-map-panel">
+    <div className="panel-heading">
+      <div>
+        <h3>Farm Geographical Map</h3>
+        <p>Interactive satellite map with farm boundaries and prediction points</p>
+      </div>
+      <span className="tag">
+        {mapProvider === 'mapbox' ? 'MAPBOX + GEOJSON' : 'DECK.GL + LEAFLET'}
+      </span>
+    </div>
+
+    <div style={{
+      display: 'flex',
+      gap: '10px',
+      marginTop: '18px',
+      marginBottom: '16px'
+    }}>
+      <button
+        onClick={() => setMapProvider('leaflet')}
+        className="nav-item"
+        style={{
+          background: mapProvider === 'leaflet' ? '#25b68a' : '#eef2f7',
+          color: mapProvider === 'leaflet' ? '#ffffff' : '#172033'
+        }}
+      >
+        Leaflet Map
+      </button>
+
+      <button
+        onClick={() => setMapProvider('mapbox')}
+        className="nav-item"
+        style={{
+          background: mapProvider === 'mapbox' ? '#25b68a' : '#eef2f7',
+          color: mapProvider === 'mapbox' ? '#ffffff' : '#172033'
+        }}
+      >
+        Mapbox Map
+      </button>
+    </div>
+
+    {mapProvider === 'leaflet' ? (
+      <FarmMap />
+    ) : (
+      <MapboxFarmMap />
+    )}
+  </section>
+)}
+
  {activeTab === 'Model Performance' && (                                                 
   <section className="model-performance">
    
