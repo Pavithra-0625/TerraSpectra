@@ -53,7 +53,13 @@ function StressDetection() {
         throw new Error(data.detail || 'Prediction request failed.')
       }
 
-      setResult(data.results)
+     setResult(data.results)
+
+window.dispatchEvent(
+  new CustomEvent('terraspectra:stress-result', {
+    detail: data.results
+  })
+)
     } catch (err) {
       setError(
         `${err.message}. Check that the FastAPI server is running and port 8000 is accessible.`

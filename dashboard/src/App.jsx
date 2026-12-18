@@ -9,6 +9,7 @@ import AnalyticsPanel from './AnalyticsPanel'
 import StressDetection from './StressDetection'
 import SpectralDataVisualization from './SpectralDataVisualization'
 import MapboxFarmMap from './MapboxFarmMap'
+import Farm3DMap from './Farm3DMap'
 function App() {
   const [activeTab, setActiveTab] = useState('Overview')
   const [mapProvider, setMapProvider] = useState('leaflet')
@@ -85,7 +86,11 @@ function App() {
         <p>Interactive satellite map with farm boundaries and prediction points</p>
       </div>
       <span className="tag">
-        {mapProvider === 'mapbox' ? 'MAPBOX + GEOJSON' : 'DECK.GL + LEAFLET'}
+      {mapProvider === '3d'
+  ? '3D DECK.GL + MAPLIBRE'
+  : mapProvider === 'mapbox'
+    ? 'MAPBOX + GEOJSON'
+    : 'DECK.GL + LEAFLET'}
       </span>
     </div>
 
@@ -116,16 +121,26 @@ function App() {
       >
         Mapbox Map
       </button>
+      <button
+  onClick={() => setMapProvider('3d')}
+  className="nav-item"
+  style={{
+    background: mapProvider === '3d' ? '#25b68a' : '#eef2f7',
+    color: mapProvider === '3d' ? '#ffffff' : '#172033'
+  }}
+>
+  3D Farm Map
+</button>
     </div>
-
-    {mapProvider === 'leaflet' ? (
-      <FarmMap />
-    ) : (
-      <MapboxFarmMap />
-    )}
+{mapProvider === 'leaflet' ? (
+  <FarmMap />
+) : mapProvider === 'mapbox' ? (
+  <MapboxFarmMap />
+) : (
+  <Farm3DMap />
+)}
   </section>
 )}
-
  {activeTab === 'Model Performance' && (                                                 
   <section className="model-performance">
    
